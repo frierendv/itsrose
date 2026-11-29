@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
 ARG NODE_IMAGE=node:24.22.3-trixie-slim
-ARG DSH_VERSION=0.2.3-alpha.2
+ARG DSH_VERSION=0.2.3-alpha.3
 ARG PNPM_VERSION=11.20.0
 # bubblewrap is pinned to bookworm's build; see the runtime stage for why.
 ARG BWRAP_VERSION=0.8.0-2+deb12u1
@@ -119,7 +119,6 @@ RUN dsh plugin --profile web add \
     dshmarket \
     dsh-context \
     @michengai/dsh-skills-manager \
-    dsh-mcp-connector \
     dsh-plugin-wallpaper-engine
 
 # Skills preset
@@ -174,7 +173,6 @@ RUN apt-get update \
         jq \
         less \
         openssh-client \
-        tini \
         unzip \
         wget \
         zip \
@@ -261,4 +259,4 @@ USER node
 WORKDIR /workspace
 
 EXPOSE 8080
-ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/entrypoint.sh"]
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
