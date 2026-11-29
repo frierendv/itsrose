@@ -29,18 +29,18 @@
 	],
 	"exports": {
 		".": "./src/index.ts",
+		"./assets": "./src/application/assets.ts",
 		"./client": "./src/client.ts",
 		"./config": "./src/config.ts",
 		"./env": "./src/env.ts",
 		"./keys": "./src/keys.ts",
 		"./operations": "./src/operations.ts",
 		"./plugin-server": "./src/plugin-server.ts",
+		"./registry": "./src/adapter/postgres.ts",
 		"./schema": "./src/schema/index.ts",
 		"./types": "./src/types.ts",
 		"./package.json": "./package.json",
-		"./assets": "./src/application/assets.ts",
-		"./plugin": "./src/plugin-server.ts",
-		"./registry": "./src/adapter/postgres.ts"
+		"./plugin": "./src/plugin-server.ts"
 	},
 	"scripts": {
 		"build": "tsdown",
@@ -62,18 +62,18 @@
 	"publishConfig": {
 		"exports": {
 			".": "./dist/index.mjs",
+			"./assets": "./dist/assets.mjs",
 			"./client": "./dist/client.mjs",
 			"./config": "./dist/config.mjs",
 			"./env": "./dist/env.mjs",
 			"./keys": "./dist/keys.mjs",
 			"./operations": "./dist/operations.mjs",
 			"./plugin-server": "./dist/plugin-server.mjs",
+			"./registry": "./dist/registry.mjs",
 			"./schema": "./dist/schema/index.mjs",
 			"./types": "./dist/types.mjs",
 			"./package.json": "./package.json",
-			"./assets": "./dist/application/assets.mjs",
-			"./plugin": "./dist/plugin-server.mjs",
-			"./registry": "./dist/adapter/postgres.mjs"
+			"./plugin": "./dist/plugin-server.mjs"
 		}
 	}
 }

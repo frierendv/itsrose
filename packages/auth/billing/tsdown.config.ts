@@ -16,17 +16,13 @@ export default defineConfig({
 	},
 	exports: {
 		...(typeof config.exports === "object" ? config.exports : {}),
-		customExports: (exports, { isPublish }) => ({
+		// The plugin lives at `src/plugin/plugin-server.ts`, so naming the entry
+		// is what makes it the short `./plugin-server` subpath; hand-writing the
+		// path per mode is how a `./src` one survives a production build.
+		// `./plugin` only mirrors the value tsdown generated for it.
+		customExports: (exports) => ({
 			...exports,
-			"./plugin": isPublish
-				? "./dist/plugin/plugin-server.mjs"
-				: "./src/plugin/plugin-server.ts",
-			"./plugin-server": isPublish
-				? "./dist/plugin/plugin-server.mjs"
-				: "./src/plugin/plugin-server.ts",
-			"./plugin-client": isPublish
-				? "./dist/plugin/plugin-client.mjs"
-				: "./src/plugin/plugin-client.ts",
+			"./plugin": exports["./plugin-server"],
 		}),
 	},
 	format: ["esm"],
@@ -35,8 +31,8 @@ export default defineConfig({
 		"src/server.ts",
 		"src/env.ts",
 		"src/client/index.ts",
-		"src/plugin/plugin-server.ts",
-		"src/plugin/plugin-client.ts",
+		{ "plugin-server": "./src/plugin/plugin-server.ts" },
+		{ "plugin-client": "./src/plugin/plugin-client.ts" },
 		"src/schema/index.ts",
 		"src/types.ts",
 	],

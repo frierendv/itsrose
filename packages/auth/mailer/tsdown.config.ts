@@ -6,14 +6,12 @@ export default defineConfig(
 		failOnWarn: false,
 		exports: {
 			...(typeof config.exports === "object" ? config.exports : {}),
-			customExports: (exports, { isPublish }) => ({
+			// `./plugin` only mirrors the value tsdown generated for
+			// `./plugin-server`, so it follows `devExports` into `./src` or
+			// `./dist` along with it.
+			customExports: (exports) => ({
 				...exports,
-				"./plugin": isPublish
-					? "./dist/plugin-server.mjs"
-					: "./src/plugin-server.ts",
-				"./plugin-server": isPublish
-					? "./dist/plugin-server.mjs"
-					: "./src/plugin-server.ts",
+				"./plugin": exports["./plugin-server"],
 			}),
 		},
 		format: ["esm"],

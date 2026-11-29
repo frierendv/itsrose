@@ -29,13 +29,13 @@
 	],
 	"exports": {
 		".": "./src/index.ts",
+		"./generations": "./src/application/generations.ts",
 		"./plugin-server": "./src/plugin-server.ts",
+		"./registry": "./src/adapter/postgres.ts",
 		"./schema": "./src/schema/index.ts",
 		"./types": "./src/types.ts",
-		"./package.json": "./package.json",
-		"./generations": "./src/application/generations.ts",
-		"./registry": "./src/adapter/postgres.ts",
 		"./voices": "./src/application/voices.ts",
+		"./package.json": "./package.json",
 		"./plugin": "./src/plugin-server.ts"
 	},
 	"scripts": {
@@ -55,13 +55,13 @@
 	"publishConfig": {
 		"exports": {
 			".": "./dist/index.mjs",
+			"./generations": "./dist/generations.mjs",
 			"./plugin-server": "./dist/plugin-server.mjs",
+			"./registry": "./dist/registry.mjs",
 			"./schema": "./dist/schema/index.mjs",
 			"./types": "./dist/types.mjs",
+			"./voices": "./dist/voices.mjs",
 			"./package.json": "./package.json",
-			"./generations": "./dist/application/generations.mjs",
-			"./registry": "./dist/adapter/postgres.mjs",
-			"./voices": "./dist/application/voices.mjs",
 			"./plugin": "./dist/plugin-server.mjs"
 		}
 	}
