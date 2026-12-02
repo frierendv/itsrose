@@ -24,6 +24,7 @@ export const config = {
 		apiReference: "/api-reference",
 		openapi: "/openapi.json",
 	},
+	appUrl: process.env.NEXT_PUBLIC_APP_URL ?? "https://itsrose.my.id",
 	apiBaseUrl: process.env.NEXT_PUBLIC_API_URL ?? "https://api.itsrose.my.id",
 } as const;
 
