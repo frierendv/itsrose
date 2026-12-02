@@ -1,3 +1,4 @@
+import { config } from "@/config/site";
 import { ADMIN_ROUTES } from "@/features/admin/routes";
 import { ASSETS_ROUTE } from "@/features/assets/constants";
 import { SPEECH_ROUTE } from "@/features/speech/constants";
@@ -94,15 +95,23 @@ export const USER_LOGS_SIDEBAR_ITEMS = {
 	],
 } satisfies SidebarItem;
 
+/**
+ * External URL of the web API reference. `config.WEB_BASE_URL` is narrowed to
+ * an absolute origin in `config/site.ts`, so appending the path keeps the URL
+ * absolute; the assertion restates that for the `SidebarItem` URL union.
+ */
+const API_REFERENCE_URL = `${config.WEB_BASE_URL}/api-reference` as
+	`https://${string}` | `http://${string}`;
+
 export const EXTERNAL_RESOURCE = {
 	title: "Resources",
-	url: "/api-reference",
+	url: API_REFERENCE_URL,
 	icon: FolderTree,
 	isExternal: true,
 	items: [
 		{
 			title: "API Reference",
-			url: "/api-reference",
+			url: API_REFERENCE_URL,
 			isExternal: true,
 		},
 	],

@@ -1,6 +1,6 @@
 import { LogoIcon } from "@/components/logo";
 import { ThemeSwitch } from "@/components/theme-switch";
-import { config } from "@/config/site";
+import { config, dashboardLinks } from "@/config/site";
 import { Link } from "@heroui/react";
 import { buttonVariants } from "@heroui/styles";
 import { Navbar } from "@itsrose/react";
@@ -8,41 +8,39 @@ import NextLink from "next/link";
 import type { PropsWithChildren } from "react";
 
 const NAVBAR_ITEMS = [
-	{ title: "Features", href: "/#features" },
-	{ title: "Playground", href: "/#playground" },
-	{ title: "Code", href: "/#code" },
-	{ title: "Capabilities", href: "/#capabilities" },
-	{ title: "Architecture", href: "/#architecture" },
+	{ title: "API surface", href: "/#services" },
+	{ title: "Integration", href: "/#developers" },
 	{ title: "Pricing", href: "/#pricing" },
 	{ title: "FAQ", href: "/#faq" },
+	{ title: "API reference", href: config.links.apiReference },
 ];
 
 export default function AppLayout({ children }: PropsWithChildren) {
 	return (
 		<div className="flex flex-1 flex-col">
-			<Navbar position="sticky" maxWidth="2xl" isBordered>
+			<Navbar isBordered maxWidth="2xl" position="sticky">
 				<Navbar.Content justify="start">
 					<Navbar.Item>
 						<Navbar.Brand
-							className="flex items-center gap-2 font-bold text-lg no-underline hover:text-accent/80"
 							as={Link}
+							className="flex items-center gap-2 font-bold text-lg no-underline hover:text-accent/80"
 							href="/"
 						>
-							<LogoIcon size={24} aria-hidden />
+							<LogoIcon aria-hidden size={24} />
 							{config.appName}
 						</Navbar.Brand>
 					</Navbar.Item>
 				</Navbar.Content>
 
 				<Navbar.Content
-					justify="center"
 					className="flex flex-row items-center gap-1 max-md:hidden"
+					justify="center"
 				>
-					{NAVBAR_ITEMS.map((item, index) => (
-						<Navbar.Item key={index}>
+					{NAVBAR_ITEMS.map((item) => (
+						<Navbar.Item key={item.href}>
 							<Link
-								href={item.href}
 								className="px-2 py-1 text-muted text-xs transition-colors hover:text-foreground"
+								href={item.href}
 							>
 								{item.title}
 							</Link>
@@ -50,30 +48,30 @@ export default function AppLayout({ children }: PropsWithChildren) {
 					))}
 				</Navbar.Content>
 
-				<Navbar.Content justify="end" className="gap-2">
+				<Navbar.Content className="gap-2" justify="end">
 					<Navbar.Item>
 						<ThemeSwitch />
 					</Navbar.Item>
 					<Navbar.Item>
 						<NextLink
-							href="https://dash.itsrose.net/sign-in"
 							className={buttonVariants({
-								variant: "outline",
 								size: "sm",
+								variant: "outline",
 							})}
+							href={dashboardLinks.signIn}
 						>
 							Sign in
 						</NextLink>
 					</Navbar.Item>
 					<Navbar.Item className="max-sm:hidden">
 						<NextLink
-							href="https://dash.itsrose.net/sign-up"
 							className={buttonVariants({
-								variant: "primary",
 								size: "sm",
+								variant: "primary",
 							})}
+							href={dashboardLinks.signUp}
 						>
-							Get API Key
+							Get API key
 						</NextLink>
 					</Navbar.Item>
 				</Navbar.Content>

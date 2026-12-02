@@ -13,13 +13,13 @@ export const generateMetadata = async (): Promise<Metadata> => {
 		},
 		manifest: "/manifest.webmanifest",
 		description: "ItsRose provide you an easy to integrate APIs.",
-		// metadataBase: config.APP_BASE_URL,
+		metadataBase: config.appUrl,
 		appleWebApp: {
 			title: config.appName,
 			capable: true,
 			statusBarStyle: "black-translucent",
 		},
-		authors: [{ name: "xct007", url: "https://github.com/xct007" }],
+		authors: [config.links.github],
 
 		robots: {
 			index: true,

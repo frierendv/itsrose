@@ -1,45 +1,25 @@
-import { BentoFeatures } from "@/components/landing/bento-features";
-import { CapabilitiesShowcase } from "@/components/landing/capabilities-showcase";
-import { CodeShowcase } from "@/components/landing/code-showcase";
 import { CtaSection } from "@/components/landing/cta-section";
+import { DeveloperSection } from "@/components/landing/developer-section";
 import { FaqSection } from "@/components/landing/faq-section";
 import { FooterSection } from "@/components/landing/footer-section";
 import { HeroSection } from "@/components/landing/hero-section";
-import { InfrastructureSection } from "@/components/landing/infrastructure-section";
 import { PricingSection } from "@/components/landing/pricing-section";
-import { StatsBar } from "@/components/landing/stats-bar";
+import { ServicesSection } from "@/components/landing/services-section";
 
+/**
+ * Landing page composition. Each section is truth-sourced from
+ * `config/landing.ts`; there is no metrics, testimonial or latency block
+ * because this repository has no telemetry to back one.
+ */
 export default function Home() {
 	return (
 		<div className="relative flex w-full flex-col">
-			{/* Hero Section with Live Sandbox */}
 			<HeroSection />
-
-			{/* Platform Telemetry & Metrics */}
-			<StatsBar />
-
-			{/* Core Architecture Bento Grid */}
-			<BentoFeatures />
-
-			{/* code-First Developer Experience */}
-			<CodeShowcase />
-
-			{/* Complete API Catalog & Capabilities */}
-			<CapabilitiesShowcase />
-
-			{/* Anycast Edge Network & Regional Latency Matrix */}
-			<InfrastructureSection />
-
-			{/* Transparent Developer Pricing & Credits */}
+			<ServicesSection />
+			<DeveloperSection />
 			<PricingSection />
-
-			{/* Frequently Asked Questions (HeroUI Accordion) */}
 			<FaqSection />
-
-			{/* Final High-Impact CTA */}
 			<CtaSection />
-
-			{/* Comprehensive Semantic Footer */}
 			<FooterSection />
 		</div>
 	);

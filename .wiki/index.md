@@ -42,6 +42,9 @@ to read `index.md` and know where to look.
 - [The voice ownership rules](decisions/voice-ownership.md) — why the
   platform's cloned voices needed an ownership ledger, what a caller may list
   and synthesise, and how deletion and quarantine work.
+- [The landing page only tells traceable stories](decisions/landing-content-truth.md)
+  — why the marketing site dropped its invented product, where its content now
+  comes from, and how the API reference is wired to the real OpenAPI document.
 
 ## Subsystems
 
