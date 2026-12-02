@@ -16,7 +16,7 @@ const CONVENTIONS = [
 	},
 	{
 		title: "Schema-first, not reverse-engineered",
-		body: "The OpenAPI 3.0 document is generated from the route schemas with fastify-zod-openapi, and the interactive reference renders that exact document.",
+		body: "The OpenAPI 3.0 document is generated directly from the route schemas, and the interactive reference renders that exact document.",
 		meta: "/openapi.json · /api-reference",
 	},
 	{

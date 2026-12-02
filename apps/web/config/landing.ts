@@ -235,7 +235,7 @@ export const FAQ_ITEMS = [
 	{
 		title: "Where do I follow changes or get help?",
 		content:
-			"Support is available at support@itsrose.net, the community lives on Discord, the source is on GitHub, and service status is published at status.itsrose.net.",
+			"Support is available at support@itsrose.my.id, the community lives on Discord, and the source is on GitHub.",
 	},
 ] as const;
 

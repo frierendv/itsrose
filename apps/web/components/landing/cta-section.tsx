@@ -4,7 +4,7 @@ import NextLink from "next/link";
 
 /**
  * Closing call to action. Links point at the real dashboard, the public
- * reference, the published OpenAPI document and the status page.
+ * reference, the published OpenAPI document, Discord and the support mailbox.
  */
 export function CtaSection() {
 	return (
@@ -57,14 +57,6 @@ export function CtaSection() {
 							href={config.links.openapi}
 						>
 							{config.links.openapi}
-						</a>
-						<a
-							className="hover:text-foreground"
-							href={config.links.statusUrl}
-							rel="noopener noreferrer"
-							target="_blank"
-						>
-							System status
 						</a>
 						<a
 							className="hover:text-foreground"

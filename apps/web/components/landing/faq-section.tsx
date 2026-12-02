@@ -1,7 +1,7 @@
 import { FAQ_ITEMS } from "@/config/landing";
 import { config } from "@/config/site";
 import { ChevronDown } from "@gravity-ui/icons";
-import { Accordion, Card, Link } from "@heroui/react";
+import { Accordion, Card } from "@heroui/react";
 import { SectionHeader } from "./section-header";
 
 /**
@@ -30,8 +30,7 @@ export function FaqSection() {
 								<Card.Title>Still stuck?</Card.Title>
 								<Card.Description>
 									Email support or ask in the community
-									Discord. Service status is published
-									separately.
+									Discord.
 								</Card.Description>
 							</Card.Header>
 							<Card.Content className="mt-3 flex flex-col gap-1.5 text-sm">
@@ -41,14 +40,6 @@ export function FaqSection() {
 								>
 									{config.links.supportEmail}
 								</a>
-								<Link
-									className="text-foreground underline decoration-border underline-offset-4 hover:text-accent"
-									href={config.links.statusUrl}
-									rel="noopener noreferrer"
-									target="_blank"
-								>
-									status.itsrose.net
-								</Link>
 							</Card.Content>
 						</Card>
 					</div>

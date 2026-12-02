@@ -34,11 +34,6 @@ const NAV_COLUMNS = [
 			{ label: "Pricing", href: "#pricing", external: false },
 			{ label: "FAQ", href: "#faq", external: false },
 			{ label: "Dashboard", href: dashboardLinks.signIn, external: true },
-			{
-				label: "System status",
-				href: config.links.statusUrl,
-				external: true,
-			},
 		],
 	},
 	{
@@ -58,8 +53,8 @@ const NAV_COLUMNS = [
 
 /**
  * Footer. The module list comes from the same content source as the services
- * grid, and every external link is a real destination (dashboard, status page,
- * Discord, GitHub, support mailbox).
+ * grid, and every external link is a real destination (dashboard, Discord,
+ * GitHub, support mailbox).
  */
 export function FooterSection() {
 	return (
@@ -149,8 +144,10 @@ export function FooterSection() {
 				<Separator className="my-8" />
 
 				<div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-					<p className="text-muted text-xs">
-						© ItsRose. Built with Next.js and HeroUI.
+					<p className="max-w-md text-muted text-xs leading-relaxed">
+						© ItsRose. One versioned API, one typed envelope, one
+						published OpenAPI contract — that is the whole
+						integration surface.
 					</p>
 					<ThemeSwitch />
 				</div>
