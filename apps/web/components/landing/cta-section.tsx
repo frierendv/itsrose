@@ -1,119 +1,85 @@
-"use client";
-
-import { GridPattern } from "@/components/ui/grid-pattern";
-import { Spotlight } from "@/components/ui/spotlight";
-import { ArrowRight, Check, Rocket, ShieldCheck } from "@gravity-ui/icons";
+import { config, dashboardLinks } from "@/config/site";
 import { buttonVariants } from "@heroui/styles";
 import NextLink from "next/link";
 
+/**
+ * Closing call to action. Links point at the real dashboard, the public
+ * reference, the published OpenAPI document and the status page.
+ */
 export function CtaSection() {
 	return (
-		<section
-			aria-labelledby="cta-heading"
-			className="relative overflow-hidden border-border/60 border-b bg-surface-secondary/40 py-20 lg:py-28"
-		>
-			<Spotlight className="-top-20 left-1/4" />
-			<GridPattern
-				width={40}
-				height={40}
-				squares={[
-					[4, 2],
-					[8, 3],
-					[12, 1],
-				]}
-			/>
+		<section className="border-border/60 border-b" id="get-started">
+			<div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6 lg:px-8 lg:py-24">
+				<div className="relative overflow-hidden rounded-[var(--radius)] border border-accent/30 bg-surface-secondary px-6 py-14 sm:px-10">
+					<div
+						aria-hidden="true"
+						className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,var(--accent),transparent_65%)] opacity-12"
+					/>
 
-			<div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-				<div className="border border-border bg-surface p-8 shadow-2xl sm:p-12 lg:p-16">
-					<div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-						{/* Left Column (Headline & CTAs) */}
-						<div className="flex flex-col items-start text-left lg:col-span-8">
-							<div className="inline-flex items-center gap-2 border border-border bg-surface-secondary px-2.5 py-1 text-xs">
-								<Rocket className="size-3.5 text-accent" />
-								<span className="font-semibold text-accent uppercase tracking-wider">
-									Get Started Today
-								</span>
-							</div>
-
-							<h2
-								id="cta-heading"
-								className="mt-4 font-bold text-3xl text-foreground tracking-tight sm:text-4xl lg:text-5xl"
-							>
-								Ready to accelerate your multimodal AI pipeline?
+					<div className="relative flex flex-col items-start gap-8 lg:flex-row lg:items-end lg:justify-between">
+						<div className="max-w-xl">
+							<h2 className="font-bold text-3xl text-foreground tracking-tight sm:text-4xl">
+								Ship on one key.
 							</h2>
-
-							<p className="mt-4 max-w-xl text-base text-muted leading-relaxed">
-								Join thousands of engineers deploying vision,
-								voice, generative diffusion, and web scrapers
-								with low latency and zero data retention.
+							<p className="mt-3 text-base text-muted leading-relaxed">
+								Create an account, generate a key, and call any
+								of the seven modules. The interactive reference
+								and the OpenAPI document are public — no account
+								needed to read them.
 							</p>
-
-							<div className="mt-8 flex flex-wrap items-center gap-4">
-								<NextLink
-									href="https://dash.itsrose.net/sign-up"
-									className={buttonVariants({
-										variant: "primary",
-										size: "lg",
-										className: "font-semibold",
-									})}
-								>
-									<span>Create Free Developer Account</span>
-									<ArrowRight className="size-4" />
-								</NextLink>
-
-								<NextLink
-									href="#playground"
-									className={buttonVariants({
-										variant: "outline",
-										size: "lg",
-										className: "font-medium",
-									})}
-								>
-									Open Live Sandbox
-								</NextLink>
-							</div>
-
-							<div className="mt-8 flex flex-wrap items-center gap-6 text-muted text-xs">
-								<div className="flex items-center gap-2">
-									<Check className="size-3.5 text-accent" />
-									<span>No credit card required</span>
-								</div>
-								<div className="flex items-center gap-2">
-									<Check className="size-3.5 text-accent" />
-									<span>1,000 free monthly credits</span>
-								</div>
-								<div className="flex items-center gap-2">
-									<ShieldCheck className="size-3.5 text-accent" />
-									<span>Instant live API key generation</span>
-								</div>
-							</div>
 						</div>
 
-						{/* Right Column (Quick Token Snippet Box) */}
-						<div className="border border-border bg-surface-secondary/70 p-6 lg:col-span-4">
-							<div className="font-semibold text-foreground text-xs uppercase tracking-wide">
-								Instant Authentication
-							</div>
-							<p className="mt-1 text-muted text-xs">
-								Include your secret bearer token in standard
-								HTTP headers:
-							</p>
-
-							<div className="mt-4 border border-border bg-surface p-3 font-mono text-[11px] text-foreground/90">
-								<div className="text-muted"># HTTP Header</div>
-								<div className="text-accent">
-									Authorization:
-								</div>
-								<div className="break-all">
-									Bearer rose_live_9a710294fc...
-								</div>
-							</div>
-
-							<div className="mt-4 text-[11px] text-muted">
-								Ready to paste into your Next.js, Python, or
-								curl pipelines.
-							</div>
+						<div className="flex flex-col gap-3 sm:flex-row">
+							<NextLink
+								className={buttonVariants({
+									size: "lg",
+									variant: "primary",
+								})}
+								href={dashboardLinks.signUp}
+							>
+								Get an API key
+							</NextLink>
+							<a
+								className={buttonVariants({
+									size: "lg",
+									variant: "outline",
+								})}
+								href={config.links.apiReference}
+							>
+								Read the reference
+							</a>
 						</div>
+					</div>
+
+					<div className="relative mt-10 flex flex-wrap gap-x-6 gap-y-2 border-border/60 border-t pt-5 font-mono text-[11px] text-muted uppercase tracking-wide">
+						<a
+							className="hover:text-foreground"
+							href={config.links.openapi}
+						>
+							{config.links.openapi}
+						</a>
+						<a
+							className="hover:text-foreground"
+							href={config.links.statusUrl}
+							rel="noopener noreferrer"
+							target="_blank"
+						>
+							System status
+						</a>
+						<a
+							className="hover:text-foreground"
+							href={config.links.discordUrl}
+							rel="noopener noreferrer"
+							target="_blank"
+						>
+							Discord
+						</a>
+						<a
+							className="hover:text-foreground"
+							href={`mailto:${config.links.supportEmail}`}
+						>
+							{config.links.supportEmail}
+						</a>
 					</div>
 				</div>
 			</div>

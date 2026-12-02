@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# apps/web
 
-## Getting Started
+Public marketing site for ItsRose. Next.js 16 (App Router), React 19, HeroUI v3
+and Tailwind CSS v4.
 
-First, run the development server:
+## What it contains
+
+| Route             | Kind                                                     |
+| :---------------- | :------------------------------------------------------- |
+| `/`               | Landing page: API surface, integration model, plans, FAQ |
+| `/api-reference`  | Interactive API reference rendered with Scalar           |
+| `/openapi.json`   | Same-origin proxy of the API's public OpenAPI document   |
+| `/privacy-policy` | MDX legal page                                           |
+| `/terms`          | MDX legal page                                           |
+
+## Content truth policy
+
+Landing copy, plan details, endpoint names and code samples all live in
+[`config/landing.ts`](config/landing.ts) and cite the repository source they
+were derived from. Do not add a metric, logo, testimonial or claim that cannot
+be traced to a real source — this site previously advertised endpoints, SDKs
+and pricing that did not exist. See
+[`.wiki/decisions/landing-content-truth.md`](../../.wiki/decisions/landing-content-truth.md).
+
+## Environment
+
+Copy `.env.example` to `.env.local` for local development:
+
+| Variable              | Scope  | Purpose                                                                         |
+| :-------------------- | :----- | :------------------------------------------------------------------------------ |
+| `API_URL`             | server | Origin the `/openapi.json` proxy fetches from (default `http://localhost:3001`) |
+| `NEXT_PUBLIC_API_URL` | build  | Optional public API origin used in landing-page code samples                    |
+
+`API_URL` is read at request time, so a standalone deployment can change it
+without rebuilding.
+
+## Scripts
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm --filter web dev        # next dev
+pnpm --filter web build      # next build (standalone output)
+pnpm --filter web typecheck  # tsc --noEmit
+pnpm --filter web lint       # eslint
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.

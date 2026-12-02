@@ -19,7 +19,14 @@
 		// that path is not writable. `waf-page` opts out in its own `build`
 		// script; turbo runs in strict env mode and strips undeclared
 		// variables, so the opt-out has to be declared here to survive.
-		"ASTRO_TELEMETRY_DISABLED"
+		"ASTRO_TELEMETRY_DISABLED",
+		// Read at request time by the web app's /openapi.json proxy and the
+		// Scalar reference route. Server-only; never inlined into the client.
+		"API_URL",
+		// Build-time public origins: the API origin used in web code samples and
+		// the web origin the dashboard links its API-reference entry to.
+		"NEXT_PUBLIC_API_URL",
+		"NEXT_PUBLIC_WEB_BASE_URL"
 	],
 	"tasks": {
 		"build": {

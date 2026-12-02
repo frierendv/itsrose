@@ -11,6 +11,24 @@ function resolveAppBaseUrl(): URL {
 
 const APP_BASE_URL = resolveAppBaseUrl();
 
+/**
+ * A public origin the sidebar can use in an external link.
+ *
+ * `SidebarItem.url` accepts only `/${string}`, `https://${string}` or
+ * `http://${string}`, so the value is narrowed instead of cast blindly.
+ */
+type WebBaseUrl = `https://${string}` | `http://${string}`;
+
+function resolveWebBaseUrl(): WebBaseUrl {
+	const value = (
+		process.env.NEXT_PUBLIC_WEB_BASE_URL || "https://itsrose.my.id"
+	).replace(/\/+$/, "");
+
+	return value.startsWith("https://") || value.startsWith("http://")
+		? (value as WebBaseUrl)
+		: "https://itsrose.my.id";
+}
+
 export const config = {
 	/**  ----------------- site config -----------------  */
 	/** `NEXT_PUBLIC_APP_NAME` */
@@ -32,6 +50,17 @@ export const config = {
 	 */
 	AUTH_BASE_URL:
 		process.env[asNextPublic("AUTH_BASE_URL")] || APP_BASE_URL.origin,
+
+	/**  ----------------- cross-app config -----------------  */
+	/**
+	 * `NEXT_PUBLIC_WEB_BASE_URL`
+	 * Public origin of the marketing / API-reference web app. This repository
+	 * does not record a canonical production web origin; the apex convention
+	 * is used as the fallback and can be overridden at build time.
+	 *
+	 * Read as a static `process.env` member so Next.js can inline the value.
+	 */
+	WEB_BASE_URL: resolveWebBaseUrl(),
 
 	/**  ----------------- author config -----------------  */
 	authors: {

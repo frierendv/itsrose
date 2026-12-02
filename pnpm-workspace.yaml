@@ -78,3 +78,7 @@ minimumReleaseAgeExclude:
   - "@tiptap/pm@3.35.0"
   - "@tiptap/react@3.35.0"
   - "@tiptap/starter-kit@3.35.0"
+  - "@scalar/client-side-rendering@0.4.27"
+  - "@scalar/nextjs-api-reference@0.12.26"
+  - "@scalar/schemas@0.22.1"
+  - "@scalar/types@0.34.1"
